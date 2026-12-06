@@ -15,8 +15,7 @@ export const stories: Story[] = [
     kicker: "A product team",
     title: "The library went stale by lunch.",
     lede: "They filmed the product so the rest of the team could follow it. The product changed every day.",
-    poster: "/demos/gallery.jpg",
-    video: "/demos/gallery.mp4",
+    poster: "/films/board.jpg",
     paragraphs: [
       "They kept a library of walkthroughs. Signup. Filters. The admin view. How to invite someone. Each one was filmed by hand, written up, and left where the next person could find it.",
       "Then the platform moved. A button was renamed. A step was added. By the afternoon the morning film was wrong, and the person who followed it got stuck on a page that no longer matched the recording.",

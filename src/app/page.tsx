@@ -17,20 +17,17 @@ const asks: { title: string; text: string; poster: string; video?: string }[] = 
   {
     title: "The bug",
     text: "The report has no steps. Leave the broken state on screen.",
-    poster: "/demos/filters.jpg",
-    video: "/demos/filters.mp4",
+    poster: "/films/project.jpg",
   },
   {
     title: "How do I",
     text: "The same question comes back. Answer it on the page, and in writing.",
-    poster: "/demos/signup.jpg",
-    video: "/demos/signup.mp4",
+    poster: "/films/board.jpg",
   },
   {
     title: "Again",
     text: "The tutorial went stale. Film the page as it is now.",
-    poster: "/demos/gallery.jpg",
-    video: "/demos/gallery.mp4",
+    poster: "/films/approved.jpg",
   },
 ];
 
