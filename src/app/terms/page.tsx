@@ -9,9 +9,9 @@ export default function TermsPage() {
   return (
     <>
       <Header />
-      <main className="mx-auto max-w-2xl px-6 py-20">
+      <main id="main-content" className="mx-auto max-w-2xl px-6 py-20">
         <p className="text-sm text-cream-dim">Last updated September 2026</p>
-        <h1 className="display mt-3 text-4xl">Terms</h1>
+        <h1 className="display mt-3 text-4xl text-white">Terms</h1>
         <div className="mt-10 space-y-6 text-sm leading-relaxed text-cream-dim">
           <p>
             This site is a public page for Drumreel. If you leave an email to request access, you agree
@@ -22,7 +22,10 @@ export default function TermsPage() {
             submit, and that you accept the terms we publish then. We will keep this page current.
           </p>
           <p>
-            Questions: {site.email}
+            Questions:{" "}
+            <a href={`mailto:${site.email}`} className="text-white underline-offset-4 hover:underline">
+              {site.email}
+            </a>
           </p>
         </div>
       </main>

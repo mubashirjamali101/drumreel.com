@@ -25,3 +25,5 @@ The home page names four asks: the change, the bug, how do I, and filming a stal
 The public site is dark. Canvas is `#07080c`, text is `#f4f4f5`. The setup line sits in the agents section. Do not put the light `#f5f5f7` canvas back. Do not add pricing, testimonials, a FAQ, or a feature grid of icons. `/stories` holds two written accounts, with no company names and no client names: a team whose walkthrough library went stale every day, and a team that had to film each change for the people they delivered to. Do not turn those pages into named quotes.
 
 The home page offers one copied line for Claude Code, Codex, Antigravity, Cursor, and any other agent. That line sends the agent to `/setup`. Setup is sign-in in the browser. Do not add an MCP install, a config file, or an API key to that page.
+
+- Follow `UX_RULES.MD` at the repo root for layout hierarchy, tactile controls, accessible contrast/focus states, reduced motion, and keeping the interface free of visual clutter.

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowLeft } from "lucide-react";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { AuthActions } from "@/components/auth-actions";
+import { ReelPlayer } from "@/components/reel-player";
 import { stories, storyBySlug } from "@/lib/stories";
 
 export function generateStaticParams() {
@@ -33,27 +35,21 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
   return (
     <>
       <Header />
-      <main className="overflow-x-clip">
-        <article className="mx-auto max-w-3xl px-4 pt-14 pb-20 sm:px-8 sm:pt-20 sm:pb-28">
-          <Link href="/stories" className="text-[14px] text-white/50 transition hover:text-white">
-            Stories
+      <main id="main-content" className="overflow-x-clip">
+        <article className="mx-auto max-w-3xl px-4 pt-10 pb-20 sm:px-8 sm:pt-16 sm:pb-24">
+          <Link
+            href="/stories"
+            className="inline-flex items-center gap-1.5 text-[14px] text-cream-dim transition-colors hover:text-white"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            <span>Stories</span>
           </Link>
-          <p className="mt-8 text-[14px] text-white/45">{story.kicker}</p>
-          <h1 className="display mt-3 text-[clamp(2.6rem,7vw,4.6rem)] leading-[0.94] text-white">{story.title}</h1>
-          <p className="mt-5 text-[18px] leading-snug text-white/70 sm:text-[21px]">{story.lede}</p>
+          <p className="mt-7 text-[14px] text-cream-dim">{story.kicker}</p>
+          <h1 className="display mt-3 text-[clamp(2.4rem,6.5vw,4.2rem)] leading-[0.95] text-white">{story.title}</h1>
+          <p className="mt-5 text-[18px] leading-snug text-white/75 sm:text-[21px]">{story.lede}</p>
           <div className="mt-8 overflow-hidden rounded-3xl border border-white/10 bg-black">
             {story.video ? (
-              <video
-                className="aspect-video w-full object-cover"
-                poster={story.poster}
-                autoPlay
-                muted
-                loop
-                playsInline
-                controls
-              >
-                <source src={story.video} type="video/mp4" />
-              </video>
+              <ReelPlayer src={story.video} poster={story.poster} label={story.title} controls />
             ) : (
               <img src={story.poster} alt="" className="aspect-video w-full object-cover" />
             )}

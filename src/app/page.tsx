@@ -1,9 +1,11 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { AuthActions } from "@/components/auth-actions";
 import { CopyLine } from "@/components/copy-line";
 import { AgentShelf, SignInWindow } from "@/components/agent-shelf";
+import { ReelPlayer } from "@/components/reel-player";
 import { stories } from "@/lib/stories";
 
 const asks: { title: string; text: string; poster: string; video?: string }[] = [
@@ -36,111 +38,106 @@ export default function Home() {
   return (
     <>
       <Header />
-      <main className="overflow-x-clip">
-        <section className="mx-auto max-w-6xl px-4 pt-16 sm:px-8 sm:pt-24">
-          <h1 className="display max-w-4xl text-[clamp(3.1rem,8.4vw,6.4rem)] leading-[0.9] text-white">
+      <main id="main-content" className="overflow-x-clip">
+        <section className="mx-auto max-w-6xl px-4 pt-8 sm:px-8 sm:pt-12">
+          <h1 className="display max-w-3xl text-[clamp(2.35rem,5.8vw,4.35rem)] leading-[0.96] text-white">
             They asked for a video.
           </h1>
-          <p className="mt-6 max-w-xl text-[19px] leading-snug text-white/70 sm:text-[24px]">
+          <p className="mt-4 max-w-xl text-[17px] leading-snug text-white/75 sm:text-[20px]">
             Write the note they can send. Film the real page in the same reply.
           </p>
-          <div className="mt-8">
-            <AuthActions variant="primary" />
+          <div className="mt-6">
+            <AuthActions variant="hero" />
           </div>
 
-          <div id="film" className="relative mt-12 scroll-mt-20 sm:mt-16">
-            <div className="pointer-events-none absolute -inset-x-6 -inset-y-8 -z-10 rounded-[2.5rem] bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.09),transparent_62%)]" />
+          <div id="film" className="relative mt-8 scroll-mt-20 sm:mt-10">
+            <div className="pointer-events-none absolute -inset-x-6 -inset-y-8 -z-10 rounded-[2.5rem] bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.08),transparent_62%)]" />
             <div className="overflow-hidden rounded-3xl border border-white/10 bg-[#101116] shadow-[0_50px_140px_-48px_rgba(0,0,0,0.95)]">
               <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3">
-                <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-                <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-                <span className="h-2.5 w-2.5 rounded-full bg-white/10" />
-                <p className="ml-2 truncate font-mono text-[12px] text-white/45">app.drumreel.com</p>
+                <span className="h-2.5 w-2.5 rounded-full bg-white/20" aria-hidden="true" />
+                <span className="h-2.5 w-2.5 rounded-full bg-white/15" aria-hidden="true" />
+                <span className="h-2.5 w-2.5 rounded-full bg-white/10" aria-hidden="true" />
+                <p className="ml-2 truncate font-mono text-[12px] text-cream-dim">app.drumreel.com</p>
               </div>
               <div className="grid lg:grid-cols-[minmax(0,0.86fr)_minmax(0,1.14fr)]">
-                <div id="talk" className="flex flex-col justify-between gap-6 border-b border-white/10 px-5 py-6 sm:px-7 sm:py-8 lg:border-r lg:border-b-0">
+                <div
+                  id="talk"
+                  className="flex flex-col justify-between gap-6 border-b border-white/10 px-5 py-6 sm:px-7 sm:py-8 lg:border-r lg:border-b-0"
+                >
                   <div className="space-y-4">
-                    <p className="ml-auto max-w-[22rem] rounded-2xl bg-white/10 px-4 py-3 text-[15px] leading-relaxed">
+                    <p className="ml-auto max-w-[22rem] rounded-2xl bg-white/10 px-4 py-3 text-[15px] leading-relaxed text-[#f4f4f5]">
                       They asked for a video of the Thursday review. Write what I can send, then film it.
                     </p>
                     <div className="max-w-[24rem] text-[15px] leading-relaxed text-white/85">
                       <p>Ship Friday is filed. The board shows the review.</p>
-                      <p className="mt-4 text-white/50">Send this:</p>
+                      <p className="mt-4 text-cream-dim">Send this:</p>
                       <p className="mt-1">The Thursday review is filed. The page stops on the board.</p>
                     </div>
                   </div>
-                  <p className="font-mono text-[12px] text-white/40">The note, then the film.</p>
+                  <p className="font-mono text-[12px] text-cream-dim">The note, then the film.</p>
                 </div>
-                <video
-                  className="aspect-video w-full bg-black object-cover"
+                <ReelPlayer
+                  src="/films/marlow.mp4"
                   poster="/films/board.jpg"
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
+                  label="Thursday review walkthrough"
                   controls
-                >
-                  <source src="/films/marlow.mp4" type="video/mp4" />
-                </video>
+                />
               </div>
             </div>
           </div>
         </section>
 
-        <section id="asks" className="mx-auto max-w-6xl scroll-mt-16 px-4 py-20 sm:px-8 sm:py-28">
-          <h2 className="display max-w-3xl text-[clamp(2.4rem,6vw,4.4rem)] leading-[0.94] text-white">
+        <section id="asks" className="mx-auto max-w-6xl scroll-mt-16 px-4 py-16 sm:px-8 sm:py-24">
+          <h2 className="display max-w-3xl text-[clamp(2.2rem,5.2vw,3.8rem)] leading-[0.96] text-white">
             Four asks. The same reply.
           </h2>
-          <p className="mt-4 max-w-xl text-[17px] leading-snug text-white/60 sm:text-[20px]">
+          <p className="mt-3 max-w-xl text-[17px] leading-snug text-cream-dim sm:text-[19px]">
             A change, a bug, a how-do-I, or a tutorial that went stale.
           </p>
-          <ul className="mt-10 grid gap-4 md:grid-cols-2">
+          <ul className="mt-8 grid gap-4 md:grid-cols-2 sm:mt-10">
             {asks.map((ask) => (
-              <li key={ask.title} className="overflow-hidden rounded-3xl border border-white/10 bg-black">
+              <li key={ask.title} className="overflow-hidden rounded-3xl border border-white/10 bg-[#101116]">
                 {ask.video ? (
-                  <video
-                    className="aspect-video w-full object-cover"
-                    poster={ask.poster}
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                  >
-                    <source src={ask.video} type="video/mp4" />
-                  </video>
+                  <ReelPlayer src={ask.video} poster={ask.poster} label={ask.title} />
                 ) : (
-                  <img src={ask.poster} alt="" className="aspect-video w-full object-cover" />
+                  <img src={ask.poster} alt="" className="aspect-video w-full bg-black object-cover" />
                 )}
                 <div className="px-5 py-5 sm:px-6">
-                  <p className="text-[20px] tracking-tight text-white">{ask.title}</p>
-                  <p className="mt-1 text-[15px] leading-snug text-white/55 sm:text-[16px]">{ask.text}</p>
+                  <h3 className="text-[19px] font-medium tracking-tight text-white">{ask.title}</h3>
+                  <p className="mt-1.5 text-[15px] leading-snug text-cream-dim sm:text-[16px]">{ask.text}</p>
                 </div>
               </li>
             ))}
           </ul>
         </section>
 
-        <section id="stories" className="mx-auto max-w-6xl scroll-mt-16 px-4 py-8 sm:px-8 sm:py-16">
-          <h2 className="display max-w-3xl text-[clamp(2.4rem,6vw,4.4rem)] leading-[0.94] text-white">
+        <section id="stories" className="mx-auto max-w-6xl scroll-mt-16 px-4 py-10 sm:px-8 sm:py-16">
+          <h2 className="display max-w-3xl text-[clamp(2.2rem,5.2vw,3.8rem)] leading-[0.96] text-white">
             Two teams. The same ask.
           </h2>
-          <p className="mt-4 max-w-xl text-[17px] leading-snug text-white/60 sm:text-[20px]">
+          <p className="mt-3 max-w-xl text-[17px] leading-snug text-cream-dim sm:text-[19px]">
             A library of walkthroughs that would not stay true. A film for every change.
           </p>
-          <ul className="mt-10 grid gap-4 md:grid-cols-2">
+          <ul className="mt-8 grid gap-4 md:grid-cols-2 sm:mt-10">
             {stories.map((story) => (
               <li key={story.slug}>
                 <Link
                   href={`/stories/${story.slug}`}
-                  className="block overflow-hidden rounded-3xl border border-white/10 bg-[#101116] transition hover:border-white/25"
+                  className="group block overflow-hidden rounded-3xl border border-white/10 bg-[#101116] transition-[border-color,transform] duration-100 ease-out hover:border-white/25 active:scale-[0.99] motion-reduce:active:scale-100"
                 >
                   <div className="px-5 py-6 sm:px-6 sm:py-7">
-                    <p className="text-[13px] text-white/45">{story.kicker}</p>
-                    <p className="mt-3 text-[24px] leading-tight tracking-tight text-white sm:text-[28px]">
+                    <p className="text-[13px] text-cream-dim">{story.kicker}</p>
+                    <h3 className="mt-3 text-[23px] leading-tight tracking-tight text-white sm:text-[26px]">
                       {story.title}
+                    </h3>
+                    <p className="mt-3 max-w-md text-[15px] leading-snug text-cream-dim sm:text-[16px]">{story.lede}</p>
+                    <p className="mt-6 inline-flex items-center gap-1.5 text-[14px] font-medium text-white">
+                      <span>Read the story</span>
+                      <ArrowRight
+                        className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transform-none"
+                        aria-hidden="true"
+                      />
                     </p>
-                    <p className="mt-3 max-w-md text-[15px] leading-snug text-white/55 sm:text-[16px]">{story.lede}</p>
-                    <p className="mt-6 text-[14px] text-white">Read the story</p>
                   </div>
                 </Link>
               </li>
@@ -148,11 +145,11 @@ export default function Home() {
           </ul>
         </section>
 
-        <section id="agents" className="mx-auto max-w-6xl scroll-mt-16 px-4 py-8 sm:px-8 sm:py-16">
-          <h2 className="display max-w-3xl text-[clamp(2.4rem,6vw,4.4rem)] leading-[0.94] text-white">
+        <section id="agents" className="mx-auto max-w-6xl scroll-mt-16 px-4 py-10 sm:px-8 sm:py-16">
+          <h2 className="display max-w-3xl text-[clamp(2.2rem,5.2vw,3.8rem)] leading-[0.96] text-white">
             One line for the agent you already use.
           </h2>
-          <p className="mt-4 max-w-xl text-[17px] leading-snug text-white/60 sm:text-[20px]">
+          <p className="mt-3 max-w-xl text-[17px] leading-snug text-cream-dim sm:text-[19px]">
             No MCP setup. The browser opens. You sign in.
           </p>
           <AgentShelf />
@@ -162,10 +159,15 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-6xl px-4 pt-16 pb-[max(5rem,env(safe-area-inset-bottom))] sm:px-8 sm:pt-24 sm:pb-28">
-          <h2 className="display text-[clamp(3.4rem,12vw,7rem)] leading-[0.9] text-white">Drumreel.</h2>
-          <div className="mt-8">
-            <AuthActions variant="primary" />
+        <section className="mx-auto max-w-6xl px-4 pt-14 pb-[max(5rem,env(safe-area-inset-bottom))] sm:px-8 sm:pt-20 sm:pb-24">
+          <h2 className="display max-w-2xl text-[clamp(2.4rem,6vw,4.2rem)] leading-[0.96] text-white">
+            Send the note and the real page together.
+          </h2>
+          <p className="mt-4 max-w-xl text-[17px] leading-snug text-cream-dim sm:text-[19px]">
+            Open the assistant, describe what changed, and take the film straight into your reply.
+          </p>
+          <div className="mt-7">
+            <AuthActions variant="pair" />
           </div>
         </section>
       </main>
