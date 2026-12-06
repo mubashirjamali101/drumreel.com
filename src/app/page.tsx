@@ -36,21 +36,21 @@ export default function Home() {
     <>
       <Header />
       <main id="main-content" className="overflow-x-clip">
-        <section className="mx-auto max-w-6xl px-4 pt-8 sm:px-8 sm:pt-12">
+        <section className="mx-auto max-w-6xl px-4 pt-6 sm:px-8 sm:pt-12">
           <h1 className="display max-w-3xl text-[clamp(2.35rem,5.8vw,4.35rem)] leading-[0.96] text-white">
             They asked for a video.
           </h1>
-          <p className="mt-4 max-w-xl text-[17px] leading-snug text-white/75 sm:text-[20px]">
+          <p className="mt-3 max-w-xl text-[16px] leading-snug text-white/75 sm:mt-4 sm:text-[20px]">
             Write the note they can send. Film the real page in the same reply.
           </p>
-          <div className="mt-6">
+          <div className="mt-5 sm:mt-6">
             <AuthActions variant="hero" />
           </div>
 
-          <div id="film" className="relative mt-8 scroll-mt-20 sm:mt-10">
+          <div id="film" className="relative mt-6 scroll-mt-20 sm:mt-10">
             <div className="pointer-events-none absolute -inset-x-6 -inset-y-8 -z-10 rounded-[2.5rem] bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.08),transparent_62%)]" />
             <div className="overflow-hidden rounded-3xl border border-white/10 bg-[#101116] shadow-[0_50px_140px_-48px_rgba(0,0,0,0.95)]">
-              <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3">
+              <div className="flex items-center gap-2 border-b border-white/10 px-3.5 py-2.5 sm:px-4 sm:py-3">
                 <span className="h-2.5 w-2.5 rounded-full bg-white/20" aria-hidden="true" />
                 <span className="h-2.5 w-2.5 rounded-full bg-white/15" aria-hidden="true" />
                 <span className="h-2.5 w-2.5 rounded-full bg-white/10" aria-hidden="true" />
@@ -59,26 +59,28 @@ export default function Home() {
               <div className="grid lg:grid-cols-[minmax(0,0.86fr)_minmax(0,1.14fr)]">
                 <div
                   id="talk"
-                  className="flex flex-col justify-between gap-6 border-b border-white/10 px-5 py-6 sm:px-7 sm:py-8 lg:border-r lg:border-b-0"
+                  className="flex flex-col justify-between gap-3.5 border-t border-white/10 px-4 py-4 sm:gap-6 sm:px-7 sm:py-8 lg:border-t-0 lg:border-r"
                 >
-                  <div className="space-y-4">
-                    <p className="ml-auto max-w-[22rem] rounded-2xl bg-white/10 px-4 py-3 text-[15px] leading-relaxed text-[#f4f4f5]">
+                  <div className="space-y-3 sm:space-y-4">
+                    <p className="ml-auto max-w-[22rem] rounded-2xl bg-white/10 px-3.5 py-2.5 text-[14px] leading-relaxed text-[#f4f4f5] sm:px-4 sm:py-3 sm:text-[15px]">
                       They asked for a video of the Thursday review. Write what I can send, then film it.
                     </p>
-                    <div className="max-w-[24rem] text-[15px] leading-relaxed text-white/85">
+                    <div className="max-w-[24rem] text-[14px] leading-relaxed text-white/85 sm:text-[15px]">
                       <p>Ship Friday is filed. The board shows the review.</p>
-                      <p className="mt-4 text-cream-dim">Send this:</p>
+                      <p className="mt-3 text-cream-dim sm:mt-4">Send this:</p>
                       <p className="mt-1">The Thursday review is filed. The page stops on the board.</p>
                     </div>
                   </div>
                   <p className="font-mono text-[12px] text-cream-dim">The note, then the film.</p>
                 </div>
-                <ReelPlayer
-                  src="/films/marlow.mp4"
-                  poster="/films/board.jpg"
-                  label="Thursday review walkthrough"
-                  controls
-                />
+                <div className="order-first lg:order-last">
+                  <ReelPlayer
+                    src="/films/marlow.mp4"
+                    poster="/films/board.jpg"
+                    label="Thursday review walkthrough"
+                    controls
+                  />
+                </div>
               </div>
             </div>
           </div>

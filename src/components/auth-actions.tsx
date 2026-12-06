@@ -20,11 +20,26 @@ export async function AuthActions({
       return (
         <a
           href={`${site.app}/app`}
-          className="inline-flex h-8 items-center gap-1.5 rounded-full bg-white px-3.5 text-[13px] font-medium whitespace-nowrap text-[#07080c] transition-[background-color,transform] duration-100 ease-out hover:bg-white/90 active:scale-[0.98] motion-reduce:active:scale-100"
+          className="inline-flex h-8 items-center gap-1.5 rounded-full bg-white px-3 text-[13px] font-medium whitespace-nowrap text-[#07080c] transition-[background-color,transform] duration-100 ease-out hover:bg-white/90 active:scale-[0.98] motion-reduce:active:scale-100 sm:px-3.5"
         >
-          <span>Open Drumreel</span>
+          <span className="sm:hidden">Open</span>
+          <span className="hidden sm:inline">Open Drumreel</span>
           <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
         </a>
+      );
+    }
+    if (variant === "hero") {
+      return (
+        <div className={`flex flex-wrap items-center gap-3 ${className}`}>
+          <a href={`${site.app}/app`} className={btnPrimary}>
+            <span>Open Drumreel</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+          <a href="#asks" className={btnSecondary}>
+            <span>See four asks</span>
+            <ArrowDown className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
       );
     }
     return (
