@@ -9,6 +9,7 @@ const links = [
   { href: "/#asks", label: "Asks" },
   { href: "/stories", label: "Stories" },
   { href: "/#agents", label: "Agents" },
+  { href: "/docs", label: "Docs" },
 ] as const;
 
 export async function Header() {

@@ -156,6 +156,16 @@ export default function Home() {
             <CopyLine />
             <SignInWindow />
           </div>
+          <p className="mt-5 text-[15px] leading-snug text-cream-dim">
+            Working from a terminal?{" "}
+            <Link
+              href="/docs"
+              className="text-white underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-white"
+            >
+              Install the CLI
+            </Link>{" "}
+            and record from Claude Code, Codex, or Antigravity.
+          </p>
         </section>
 
         <section className="mx-auto max-w-6xl px-4 pt-14 pb-[max(5rem,env(safe-area-inset-bottom))] sm:px-8 sm:pt-20 sm:pb-24">
