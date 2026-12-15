@@ -53,12 +53,12 @@ const agentLine = `Install the Drumreel CLI with \`npm i -g drumreel\`, then rea
 
 export default function DocsPage() {
   const login = `drumreel login --api-base ${site.app}`;
-  const run = `drumreel run --url https://example.com --prompt "Show me how to sign up, then stop on the welcome screen."`;
+  const run = `drumreel run --url https://your-app.com --prompt "Open the dashboard and stop on the latest report."`;
   const goodPrompt = `drumreel run \\
-  --url https://app.example.com/pricing \\
+  --url https://your-app.com/pricing \\
   --prompt "Open Pricing. Choose the Team plan. Click Start trial. Stop on the checkout confirmation."`;
   const weakPrompt = `drumreel run \\
-  --url https://app.example.com \\
+  --url https://your-app.com \\
   --prompt "record the app"`;
   const mcpConfig = `{
   "mcpServers": {
